@@ -1,0 +1,5 @@
+participant,condition,image,key_resp.keys,key_resp.rt,image.started
+s01,cue,cue.png,space,0.45,1.20
+s01,stim,stim.png,,,2.50
+s01,response,resp.png,left,0.62,3.10
+

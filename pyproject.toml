@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "psychopy-export-cleaner"
+version = "0.1.0"
+description = "Normalize PsychoPy CSV exports into clean trial tables."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "Open Source Maintainers" }
+]
+keywords = ["psychopy", "csv", "experiments", "behavior", "quality-control"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+psychopy-export-cleaner = "psychopy_export_cleaner.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/psychopy_export_cleaner"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
